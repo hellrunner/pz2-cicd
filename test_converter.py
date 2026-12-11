@@ -12,3 +12,8 @@ def test_water_freezes():
 def test_celsius_to_kelvin():
     from converter import celsius_to_kelvin
     assert celsius_to_kelvin(0) == 273.15
+
+
+def test_kelvin_to_celsius():
+    from converter import kelvin_to_celsius
+    assert kelvin_to_celsius(273.15) == 0
