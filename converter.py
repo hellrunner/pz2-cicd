@@ -9,3 +9,8 @@ def celsius_to_fahrenheit(celsius):
 def fahrenheit_to_celsius(fahrenheit):
     """Переводит градусы Фаренгейта в Цельсий."""
     return (fahrenheit - 32) * 5 / 9
+
+
+def celsius_to_kelvin(celsius):
+    """Переводит градусы Цельсия в Кельвины."""
+    return celsius + 273.15
