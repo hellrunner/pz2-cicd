@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest
+      - run: python -m pytest -v
+
+  docs:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: mkdir -p site && python -m pydoc -w converter && mv converter.html site/index.html
+      - uses: actions/upload-artifact@v4
+        with:
+          name: docs
+          path: site
+
+  automerge:
+    needs: test
+    if: github.event_name == 'pull_request' && (github.head_ref == 'development' || github.head_ref == 'release')
+    runs-on: ubuntu-latest
+    steps:
+      - run: gh pr merge ${{ github.event.pull_request.number }} --merge --repo ${{ github.repository }}
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
