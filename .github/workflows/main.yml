@@ -34,10 +34,9 @@ jobs:
           path: site
 
   automerge:
-    needs: test
     if: github.event_name == 'pull_request' && (github.head_ref == 'development' || github.head_ref == 'release')
     runs-on: ubuntu-latest
     steps:
-      - run: gh pr merge ${{ github.event.pull_request.number }} --merge --repo ${{ github.repository }}
+      - run: gh pr merge ${{ github.event.pull_request.number }} --auto --merge --repo ${{ github.repository }}
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
